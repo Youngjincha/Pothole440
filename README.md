@@ -65,7 +65,21 @@ Pothole-440-Dataset/
 │   └── rgb/
 └── README.md
 ```
+Common Questions to the dataset:
 
+1. How can the PNG values be converted into millimetres or centimetres? Is the conversion consistent across all images?
+
+Ans: The 8-bit PNGs are normalized depth maps exported from the processed 3-D scans, so the grey values are relative rather than direct metric readings. They are converted to metric depth by rescaling with the scanned depth range. All images were captured and processed with the same setup (1.5 m camera height, 15° tilt, same scanner workflow), so the conversion is consistent across the dataset. Please also check Figure 12.
+
+2. Do the values represent camera-to-surface distance or pothole depression relative to the pavement?
+Ans: The values represent the pothole depression relative to the surrounding pavement surface, taken from the 3-D scan inside the reference frame. They are not camera-to-surface distances. This is why volume is computed as area × mean(depth × mask) in Eq. (16) of the paper.
+
+3. How can measured regions be distinguished from background or filled regions?
+
+Ans: Please use the binary mask. Scan data outside the frame was removed, and small gaps in the scans were filled using Poisson surface reconstruction. The released depth maps are the final filled versions, so filled areas are not flagged separately.
+
+4. Are augmented images of the same original pothole distributed across the training, validation, and test sets?
+Ans: Standard data augmentation techniques, including horizontal and vertical flipping, were applied. A total of 400 images were used for model development, with 350 images allocated to training and 50 to validation. All images were resized to 1200 × 800 pixels for both training and validation. An additional 40 images were reserved exclusively for testing.
 ---
 
 ## Getting Started
