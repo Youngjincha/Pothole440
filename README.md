@@ -82,6 +82,8 @@ Ans: Please use the binary mask. Scan data outside the frame was removed, and sm
 4. Are augmented images of the same original pothole distributed across the training, validation, and test sets?
 
 Ans: Standard data augmentation techniques, including horizontal and vertical flipping, were applied. A total of 400 images were used for model development, with 350 images allocated to training and 50 to validation. All images were resized to 1200 × 800 pixels for both training and validation. An additional 40 images were reserved exclusively for testing.
+
+
 ---
 
 ## Getting Started
